@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" id="meta-theme-color" content="#090b10">
+    <title>Támogatás | nyirigabor.hu</title>
+    <meta name="description" content="Támogasd a nyirigabor.hu és a kapcsolódó fejlesztések működését PayPalon keresztül.">
+
+    <!-- Azonnali témaszinkronizálás villanás ellen -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('ng_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', savedTheme === 'light' ? '#eef2f6' : '#090b10');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Inter, Orbitron, Oswald, Share Tech Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Oswald:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyan: '#00FFFF',
+                        magenta: '#FF0C9D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-base: #090b10;
+            --bg-overlay: rgba(9, 11, 16, 0.82);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --accent-primary: #00FFFF;
+            --accent-secondary: #FF0C9D;
+            --card-bg: rgba(13, 18, 28, 0.78);
+            --card-bg-hover: rgba(18, 26, 42, 0.92);
+            --card-inner: rgba(9, 13, 22, 0.65);
+            --card-border: rgba(0, 255, 255, 0.25);
+            --card-border-hover: #00FFFF;
+            --dock-bg: rgba(10, 14, 23, 0.86);
+            --grid-line-1: rgba(0, 255, 255, 0.06);
+            --grid-line-2: rgba(255, 12, 157, 0.05);
+            --shadow-glow: 0 12px 32px -8px rgba(0, 255, 255, 0.2);
+            --input-bg: rgba(9, 13, 22, 0.85);
+        }
+
+        html[data-theme="light"] {
+            --bg-base: #eef2f6;
+            --bg-overlay: rgba(241, 245, 249, 0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-primary: #0284c7;
+            --accent-secondary: #db2777;
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-bg-hover: rgba(255, 255, 255, 0.96);
+            --card-inner: rgba(241, 245, 249, 0.85);
+            --card-border: rgba(2, 132, 199, 0.25);
+            --card-border-hover: #0284c7;
+            --dock-bg: rgba(255, 255, 255, 0.88);
+            --grid-line-1: rgba(2, 132, 199, 0.08);
+            --grid-line-2: rgba(219, 39, 119, 0.06);
+            --shadow-glow: 0 12px 32px -8px rgba(2, 132, 199, 0.16);
+            --input-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* Háttérrétegek */
+        .theme-overlay {
+            background: radial-gradient(circle at 50% 0%, transparent 0%, var(--bg-overlay) 85%);
+        }
+
+        .bg-cyber-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, var(--grid-line-1) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line-2) 1px, transparent 1px);
+            animation: gridMove 24s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 36px 36px; }
+        }
+
+        #interactive-glow {
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 30%), rgba(0, 255, 255, 0.10), transparent 70%);
+        }
+
+        html[data-theme="light"] #interactive-glow {
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 30%), rgba(2, 132, 199, 0.12), transparent 70%);
+        }
+
+        /* Glassmorphism HUD elemek */
+        .app-surface {
+            background: var(--dock-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--card-border);
+            box-shadow: var(--shadow-glow);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .app-card:hover {
+            background: var(--card-bg-hover);
+            border-color: var(--card-border-hover);
+            transform: translateY(-4px);
+        }
+
+        .app-card-inner {
+            background: var(--card-inner);
+            border: 1px solid var(--card-border);
+        }
+
+        /* Gradiens címsor ékezet- és alsószár-védelemmel */
+        .gradient-heading {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.25;
+            display: inline-block;
+            padding-bottom: 0.12em;
+        }
+
+        /* Gomb animációk */
+        .btn-tactile {
+            transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+        .btn-tactile:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 0 24px rgba(0, 255, 255, 0.45);
+        }
+        .btn-tactile:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+        .status-dot {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan selection:text-slate-950">
+
+    <!-- Fixált interaktív háttérrétegek -->
+    <div class="fixed inset-0 z-[1] pointer-events-none theme-overlay"></div>
+    <div class="fixed inset-0 z-[2] pointer-events-none bg-cyber-grid"></div>
+    <div id="interactive-glow" class="fixed inset-0 z-[2] pointer-events-none"></div>
+    <canvas id="particle-canvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
+
+    <!-- Felső HUD Navigáció -->
+    <header class="sticky top-0 z-30 pt-4 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="flex items-center justify-between gap-2">
+            <!-- Vissza a főoldalra -->
+            <a href="index.html" class="app-surface rounded-full px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-medium hover:border-cyan transition-colors btn-tactile">
+                <svg class="w-4 h-4 text-[var(--accent-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="font-orbitron tracking-wider text-xs">NYIRIGABOR.HU</span>
+            </a>
+
+            <!-- Rendszerállapot + élő óra -->
+            <div class="app-surface rounded-full px-4 py-2 hidden sm:flex items-center gap-2.5 font-mono text-xs text-[var(--text-secondary)]">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                <span>SYS.ONLINE</span>
+                <span class="opacity-40">|</span>
+                <span id="hud-clock">--:--</span>
+            </div>
+
+            <!-- Témaváltó gomb -->
+            <button id="theme-toggle-top" aria-label="Téma váltása" class="app-surface rounded-full p-2.5 text-[var(--text-primary)] hover:border-cyan transition-colors btn-tactile">
+                <!-- Nap ikon (sötét módban látszik) -->
+                <svg id="icon-sun-top" class="w-4 h-4 text-cyan hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <!-- Hold ikon (világos módban látszik) -->
+                <svg id="icon-moon-top" class="w-4 h-4 text-sky-600 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-28 md:pb-16">
+
+        <!-- Hero szekció (átlátszó háttérrel a rács felett) -->
+        <section class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full app-surface font-mono text-xs tracking-widest uppercase text-[var(--accent-primary)] mb-4">
+                <span>SUPPORT_MODULE // V1.0</span>
+            </div>
+            <h1 class="font-orbitron font-black text-3xl sm:text-5xl tracking-tight uppercase gradient-heading mb-3">
+                Támogatás
+            </h1>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Ha hasznosnak találod az oldalon megosztott tartalmakat, eszközöket vagy fejlesztéseket, egy tetszőleges összegű hozzájárulással segítheted a további munkámat.
+            </p>
+        </section>
+
+        <!-- Fő 2 oszlopos HUD rács -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Bal oldal: Illusztráció + Üzenet (7 oszlop) -->
+            <div class="lg:col-span-7 app-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs text-[var(--accent-primary)] tracking-wider">CREATOR // GABOR NYIRI</span>
+                        <span class="font-mono text-xs text-[var(--text-muted)]">HUF / EUR / USD</span>
+                    </div>
+
+                    <!-- Generált illusztráció -->
+                    <div class="relative rounded-2xl overflow-hidden border border-[var(--card-border)] mb-5 bg-slate-900/40">
+                        <img 
+                            src="tamogatas-hero.jpg" 
+                            alt="Támogasd a munkámat! nyirigabor.hu" 
+                            class="w-full h-auto object-cover block"
+                            onerror="this.style.display='none'; document.getElementById('img-fallback').classList.remove('hidden');"
+                        >
+                        <!-- Tartalék megjelenítés, ha a kép fájlneve még nincs feltöltve -->
+                        <div id="img-fallback" class="hidden p-8 text-center app-card-inner">
+                            <p class="font-orbitron text-lg font-bold text-[var(--accent-primary)] mb-1">Támogasd a munkámat!</p>
+                            <p class="text-xs text-[var(--text-secondary)]">Helyezd el a <code>tamogatas-hero.jpg</code> képet a HTML fájl mellé.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mire fordítom a támogatást -->
+                <div class="app-card-inner rounded-2xl p-4">
+                    <h2 class="font-orbitron text-xs uppercase tracking-wider text-[var(--accent-primary)] mb-2">
+                        Mire fordítom a beérkező támogatásokat?
+                    </h2>
+                    <ul class="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-[var(--accent-primary)] font-mono mt-0.5">01</span>
+                            <span>A <strong>nyirigabor.hu</strong> domain, tárhely és szerverinfrastruktúra fenntartására.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-[var(--accent-secondary)] font-mono mt-0.5">02</span>
+                            <span>Új, ingyenesen elérhető webes alkalmazások, AI-eszközök és útmutatók fejlesztésére.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-[var(--accent-primary)] font-mono mt-0.5">03</span>
+                            <span>Folyamatos tartalomkészítésre és frissítésekre reklámmentes környezetben.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Jobb oldal: PayPal Gomb + QR-kód (5 oszlop) -->
+            <div class="lg:col-span-5 app-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs text-[var(--accent-secondary)] tracking-wider">SECURE_GATEWAY</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            PAYPAL VERIFIED
+                        </span>
+                    </div>
+
+                    <h2 class="font-orbitron text-xl font-bold mb-2">
+                        Gyors támogatás
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[var(--text-secondary)] mb-6">
+                        Támogass, ha tetszik az oldal! Választhatsz egyszeri, havi vagy éves hozzájárulást is a hivatalos PayPal felületen.
+                    </p>
+
+                    <!-- Fő PayPal CTA Gomb -->
+                    <a 
+                        href="https://www.paypal.com/donate/?hosted_button_id=ACYF87M74KD5E" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full py-4 px-6 rounded-2xl font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase text-slate-950 bg-gradient-to-r from-[#00FFFF] via-[#38bdf8] to-[#FF0C9D] flex items-center justify-center gap-3 btn-tactile shadow-lg"
+                    >
+                        <!-- PayPal P ikon -->
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+                        </svg>
+                        <span>Adományozás PayPalon</span>
+                    </a>
+
+                    <!-- Közvetlen link másolása -->
+                    <button 
+                        id="copy-link-btn"
+                        type="button"
+                        class="w-full mt-3 py-2.5 px-4 rounded-xl app-card-inner text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors flex items-center justify-center gap-2 btn-tactile"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span id="copy-link-text">ADOMÁNYOZÁSI LINK MÁSOLÁSA</span>
+                    </button>
+                </div>
+
+                <!-- QR-kód szekció -->
+                <div class="mt-6 pt-5 border-t border-[var(--card-border)] flex flex-col items-center text-center">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-3">
+                        Vagy olvasd be telefonnal
+                    </span>
+                    <!-- Fehér keret a biztos QR-beolvasáshoz sötét módban is -->
+                    <div class="p-3 bg-white rounded-2xl shadow-md border-2 border-[var(--accent-primary)]/40">
+                        <img 
+                            src="QR-kód.png" 
+                            alt="PayPal adományozás QR-kód - Gabor Nyiri" 
+                            class="w-36 h-36 sm:w-40 sm:h-40 object-contain block"
+                        >
+                    </div>
+                    <p class="font-mono text-[11px] text-[var(--text-muted)] mt-2.5">
+                        ID: ACYF87M74KD5E
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Lábléc -->
+        <footer class="mt-10 text-center font-mono text-xs text-[var(--text-muted)]">
+            <p>&copy; <span id="year"></span> NYIRIGABOR.HU // KÖSZÖNÖM A TÁMOGATÁST!</p>
+        </footer>
+    </main>
+
+    <!-- Mobil Alsó App Dokk (< 768px) -->
+    <nav class="md:hidden fixed bottom-4 left-4 right-4 z-40 app-surface rounded-2xl px-3 py-2 flex items-center justify-around">
+        <!-- 1. Főoldal -->
+        <a href="index.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="font-mono text-[10px]">FŐOLDAL</span>
+        </a>
+
+        <!-- 2. Elsődleges művelet: PayPal támogatás -->
+        <a href="https://www.paypal.com/donate/?hosted_button_id=ACYF87M74KD5E" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan to-magenta text-slate-950 font-orbitron font-bold text-xs shadow-md btn-tactile">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z"/>
+            </svg>
+            <span>TÁMOGATÁS</span>
+        </a>
+
+        <!-- 3. Részecske impulzus trigger -->
+        <button id="particle-pulse-btn" type="button" class="flex flex-col items-center gap-1 px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span class="font-mono text-[10px]">IMPULZUS</span>
+        </button>
+
+        <!-- 4. Témaváltó -->
+        <button id="theme-toggle-dock" type="button" class="flex flex-col items-center gap-1 px-3 py-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors">
+            <svg id="icon-sun-dock" class="w-5 h-5 text-cyan hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="icon-moon-dock" class="w-5 h-5 text-sky-600 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="font-mono text-[10px]">TÉMA</span>
+        </button>
+    </nav>
+
+    <script>
+        // 1. Témakezelés (ng_theme szinkron)
+        const htmlEl = document.documentElement;
+        const metaThemeColor = document.getElementById('meta-theme-color');
+
+        function updateThemeIcons(theme) {
+            const isDark = theme === 'dark';
+            document.getElementById('icon-sun-top').classList.toggle('hidden', !isDark);
+            document.getElementById('icon-moon-top').classList.toggle('hidden', isDark);
+            document.getElementById('icon-sun-dock').classList.toggle('hidden', !isDark);
+            document.getElementById('icon-moon-dock').classList.toggle('hidden', isDark);
+        }
+
+        function setTheme(theme) {
+            htmlEl.setAttribute('data-theme', theme);
+            localStorage.setItem('ng_theme', theme);
+            if (metaThemeColor) {
+                metaThemeColor.setAttribute('content', theme === 'light' ? '#eef2f6' : '#090b10');
+            }
+            updateThemeIcons(theme);
+        }
+
+        updateThemeIcons(htmlEl.getAttribute('data-theme') || 'dark');
+
+        function toggleTheme() {
+            const current = htmlEl.getAttribute('data-theme') || 'dark';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        document.getElementById('theme-toggle-top').addEventListener('click', toggleTheme);
+        document.getElementById('theme-toggle-dock').addEventListener('click', toggleTheme);
+
+        // 2. HUD Óra és Évszám
+        document.getElementById('year').textContent = new Date().getFullYear();
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const clockEl = document.getElementById('hud-clock');
+            if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+        }
+        updateClock();
+        setInterval(updateClock, 15000);
+
+        // 3. Link másolása vágólapra
+        const copyBtn = document.getElementById('copy-link-btn');
+        const copyText = document.getElementById('copy-link-text');
+        const donateUrl = 'https://www.paypal.com/donate/?hosted_button_id=ACYF87M74KD5E';
+
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(donateUrl);
+                copyText.textContent = 'LINK MÁSOLVA A VÁGÓLAPRA!';
+                setTimeout(() => {
+                    copyText.textContent = 'ADOMÁNYOZÁSI LINK MÁSOLÁSA';
+                }, 2500);
+            } catch (err) {
+                copyText.textContent = donateUrl;
+            }
+        });
+
+        // 4. Interaktív Spotlight + Particle Canvas hálózat
+        const glowEl = document.getElementById('interactive-glow');
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        let pointer = { x: width / 2, y: height / 3, active: false };
+        let shockwaves = [];
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        function updatePointer(x, y) {
+            pointer.x = x;
+            pointer.y = y;
+            pointer.active = true;
+            glowEl.style.setProperty('--mouse-x', `${x}px`);
+            glowEl.style.setProperty('--mouse-y', `${y}px`);
+        }
+
+        window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        window.addEventListener('click', (e) => {
+            shockwaves.push({ x: e.clientX, y: e.clientY, radius: 0, alpha: 0.6 });
+        });
+
+        const particleCount = Math.min(48, Math.floor((width * height) / 22000));
+        const particles = Array.from({ length: particleCount }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6,
+            size: Math.random() * 2 + 1.2,
+            isMagenta: i % 3 === 0
+        }));
+
+        document.getElementById('particle-pulse-btn').addEventListener('click', () => {
+            shockwaves.push({ x: width / 2, y: height / 2, radius: 10, alpha: 0.85 });
+            particles.forEach(p => {
+                p.vx += (Math.random() - 0.5) * 4;
+                p.vy += (Math.random() - 0.5) * 4;
+            });
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            const isLight = htmlEl.getAttribute('data-theme') === 'light';
+            const cyanColor = isLight ? '2, 132, 199' : '0, 255, 255';
+            const magentaColor = isLight ? '219, 39, 119' : '255, 12, 157';
+
+            // Lökéshullámok kirajzolása
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += 6;
+                sw.alpha -= 0.018;
+                if (sw.alpha <= 0) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(${cyanColor}, ${sw.alpha})`;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            // Részecskék mozgatása és összekötése
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Csillapítás impulzus után
+                p.vx *= 0.992;
+                p.vy *= 0.992;
+                if (Math.abs(p.vx) < 0.2) p.vx += (Math.random() - 0.5) * 0.08;
+                if (Math.abs(p.vy) < 0.2) p.vy += (Math.random() - 0.5) * 0.08;
+
+                // Finom vonzás a kurzor felé
+                if (pointer.active) {
+                    const dx = pointer.x - p.x;
+                    const dy = pointer.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 180 && dist > 1) {
+                        p.x += (dx / dist) * 0.35;
+                        p.y += (dy / dist) * 0.35;
+                    }
+                }
+
+                // Képernyő szélek átfordítása
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+
+                const col = p.isMagenta ? magentaColor : cyanColor;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${col}, 0.75)`;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(${cyanColor}, ${(1 - dist / 120) * 0.22})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
